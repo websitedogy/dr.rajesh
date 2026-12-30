@@ -98,7 +98,34 @@ form.addEventListener('submit', e => {
     out.textContent = lang === 'te' ? 'సోమ–శని, 10 AM – 7 PM మధ్య ఎంచుకోండి' : 'Please choose Mon–Sat, 10 AM – 7 PM';
     return;
   }
-  const msg = `Appointment Request\nName: ${f.name}\nMobile: ${f.mobile}\nDate: ${f.date}\nTime: ${f.time}\nReason: ${f.reason}`;
-  window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-  out.textContent = lang === 'te' ? 'WhatsApp లో Send నొక్కండి' : 'Press Send in WhatsApp to submit your request';
+
+  out.textContent = lang === 'te' ? 'Location permission కోసం అనుమతి ఇవ్వండి...' : 'Please allow location access...';
+
+  const buildWhatsAppUrl = locationText => {
+    const msg = `Appointment Request\nName: ${f.name}\nMobile: ${f.mobile}\nDate: ${f.date}\nTime: ${f.time}\nReason: ${f.reason}\nLocation: ${locationText}`;
+    return `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
+  };
+
+  const whatsappWindow = window.open('', '_blank');
+
+  const finishWhatsApp = locationText => {
+    const url = buildWhatsAppUrl(locationText);
+    if (whatsappWindow) whatsappWindow.location.href = url;
+    else window.location.href = url;
+    out.textContent = lang === 'te' ? 'WhatsApp లో Send నొక్కండి' : 'Press Send in WhatsApp to submit your request';
+  };
+
+  if (!navigator.geolocation) {
+    finishWhatsApp(lang === 'te' ? 'Location access available లేదు' : 'Location unavailable');
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    position => {
+      const { latitude, longitude, accuracy } = position.coords;
+      finishWhatsApp(`https://www.google.com/maps?q=${latitude},${longitude}\nCoordinates: ${latitude}, ${longitude}\nAccuracy: ${Math.round(accuracy)} metres`);
+    },
+    () => finishWhatsApp(lang === 'te' ? 'User location permission ఇవ్వలేదు లేదా location అందలేదు' : 'Location permission denied or unavailable'),
+    { enableHighAccuracy: true, timeout: 10000, maximumAge: 300000 }
+  );
 });

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="618" height="120" viewBox="0 0 618 120" role="img" aria-labelledby="title desc">
+  <title id="title">Dr. Rajesh Jujjuru logo</title>
+  <desc id="desc">Dr. Rajesh Jujjuru, MBBS, MD - General Medicine</desc>
+  <g transform="translate(10 10) scale(4)" fill="none" stroke="#0799ad" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 3H4v6a5 5 0 0 0 10 0V3h-2M9 14v2a5 5 0 0 0 10 0v-2"/>
+    <circle cx="19" cy="11.5" r="2.5"/>
+  </g>
+  <text x="126" y="68" fill="#0b2e68" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="700">Dr. Rajesh Jujjuru</text>
+  <text x="128" y="96" fill="#173f73" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="500">MBBS, MD – General Medicine</text>
+</svg>

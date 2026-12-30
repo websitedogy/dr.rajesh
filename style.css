@@ -28,15 +28,15 @@ button,input,textarea{font:inherit;color:inherit}
 
 header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 1px 6px #0a2a5510}
 header .wrap{display:flex;align-items:center;height:81px;padding:0 35px 4px 42px}
-.logo{display:flex;align-items:center;line-height:1.2}
-.logo img{width:240px;height:auto}
-nav{display:flex;gap:24px;margin-left:80px;font-weight:500;font-size:14px;white-space:nowrap}
+.logo{display:flex;align-items:center;flex:0 0 310px;height:73px;line-height:1.2;overflow:hidden}
+.logo img{width:310px;height:69px;object-fit:contain;object-position:left center}
+nav{display:flex;gap:18px;margin-left:38px;font-weight:500;font-size:14px;white-space:nowrap}
 nav>a,.drop>a{display:flex;align-items:center;gap:4px;padding:8px 3px;border-bottom:3px solid transparent}
 nav a:hover{color:var(--blue)}nav>a.active,.drop>a.active{color:var(--blue);border-color:var(--blue);font-weight:600}
 .drop{position:relative}.drop .ic{width:15px;height:15px;stroke-width:2.5}
 .drop ul{position:absolute;top:100%;left:0;background:#fff;box-shadow:0 8px 24px #0a2a5526;border-radius:8px;padding:6px;min-width:250px;display:none}
 .drop:hover ul,.drop:focus-within ul{display:block}.drop li a{display:block;padding:6px 10px}
-.hbook{margin-left:auto;width:203px}
+.hbook{margin-left:auto;width:190px;flex:none}
 .burger{display:none}
 
 .hero{background:linear-gradient(90deg,#fdfeff 30%,#eef7fd 55%,#c9d9e6);overflow:hidden}
@@ -155,7 +155,7 @@ h1{font:700 49px/1.2 Serif4,TeluguF,serif;color:var(--navy);letter-spacing:-.3px
 .footer{background:var(--navy);color:#fff}
 .footer>.wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:55px;min-height:205px;padding:38px 42px 30px;text-align:center}
 .footer-logo{display:flex;align-items:center;justify-content:center}
-.footer-logo img{width:245px;height:auto;border-radius:8px}
+.footer-logo img{width:280px;height:auto}
 .footer-brand p{max-width:360px;margin:16px auto 0;color:#cad9ea;font-size:13.5px;line-height:20px}
 .footer h3{margin-bottom:14px;font-size:16px;color:#fff}
 .footer-links{display:flex;flex-direction:column;align-items:center}
@@ -219,6 +219,14 @@ h1{font:700 49px/1.2 Serif4,TeluguF,serif;color:var(--navy);letter-spacing:-.3px
  .footer-bottom .wrap{height:auto;min-height:48px;padding:10px 16px;gap:10px}
 }
 @media (max-width:560px){
+ .topbar .wrap{min-height:112px;gap:5px;padding:8px 10px}
+ .topbar{font-size:12px}
+ .topbar .loc{max-width:360px;align-items:flex-start;gap:6px;line-height:1.25;text-align:center}
+ .topbar .loc>span{display:block}
+ .topbar .loc .ic{margin-top:1px}
+ .topbar .hrs{font-size:12.5px;gap:6px;line-height:1.25}
+ .topbar .lang{margin-top:1px;height:27px}
+ .lang button{height:25px;padding:2px 10px;font-size:12px}
  .hero{background:linear-gradient(180deg,#f7fbff,#edf6fb)}
  .intro{padding:26px 18px 24px;text-align:center}
  h1,[lang=te] h1{font-size:clamp(30px,8.5vw,36px);line-height:1.16;text-align:center}
@@ -236,7 +244,8 @@ h1{font:700 49px/1.2 Serif4,TeluguF,serif;color:var(--navy);letter-spacing:-.3px
  .topbar .lang{margin:0}
  header .wrap{gap:8px;padding-left:12px;padding-right:12px}
  .logo{min-width:0}
- .logo img{width:200px}
+ .logo{flex-basis:200px;height:62px}
+ .logo img{width:200px;height:45px}
  .burger{flex:none;width:38px;height:38px}
  .doctor{order:0}
  .intro{order:1}
